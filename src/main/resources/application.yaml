@@ -1,0 +1,37 @@
+server:
+  port: 9003
+
+spring:
+  application:
+    name: dispatcher-service
+
+  cloud:
+    function:
+      definition: pack|label
+    stream:
+      bindings:
+        packlabel-in-0:
+          destination: order-accepted
+          group: ${spring.application.name}
+          content-type: "application/json"
+          consumer:
+            use-native-decoding: false
+        packlabel-out-0:
+          destination: order-dispatched
+          content-type: "application/json"
+          producer:
+            use-native-encoding: false
+      default:
+        content-type: "application/json"
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: user
+    password: password
+    connection-timeout: 20s
+
+logging:
+  level:
+    org.springframework.integration.amqp: debug
+    org.springframework.cloud.stream: debug
