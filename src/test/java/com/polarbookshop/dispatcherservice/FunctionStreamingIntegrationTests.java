@@ -21,7 +21,7 @@ public class FunctionStreamingIntegrationTests {
     private OutputDestination outputDestination; // test binder's output destination to receive messages from the function
 
     @Test
-    public void whenOrderAcceptedThenDispatched() throws Exception {
+    public void whenOrderAcceptedThenDispatched() {
         // Given
         Long orderId = 12345L;
 
